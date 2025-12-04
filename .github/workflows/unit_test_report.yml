@@ -12,14 +12,14 @@ permissions:
 
 jobs:
   report:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
 
-    - name: "Publish Test Report"
-      if: ${{ always() }}
-      uses: dorny/test-reporter@v1.9.1
-      with:
-        artifact: "godot-version"
-        name: "test_report"
-        path: "**/reports/**/results.xml"
-        reporter: java-junit
+      - name: "Publish Test Report"
+        if: ${{ always() }}
+        uses: dorny/test-reporter@v1.9.1
+        with:
+          artifact: "godot-version"
+          name: "test_report"
+          path: "**/reports/**/results.xml"
+          reporter: java-junit
